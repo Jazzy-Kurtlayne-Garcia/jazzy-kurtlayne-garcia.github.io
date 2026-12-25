@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Jazzy Kurtlayne W. Garcia</title>
+<meta name="robots" content="noindex">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f4bff'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='white'%3EJG%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+
+<script>
+  // Same theme as the main site: saved choice, otherwise the device setting
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "dark" && t !== "light") {
+      t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+
+<style>
+  :root {
+    --bg: #eef1f6; --ink: #14213d; --muted: #55607a; --accent: #2f4bff;
+    --on-accent: #ffffff; --line: #cfd6e4;
+    --display: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1424; --ink: #e8ecf7; --muted: #9aa5c0; --accent: #8fa0ff;
+    --on-accent: #0f1424; --line: #29324d; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem clamp(1.25rem, 5vw, 5rem); background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.125rem; line-height: 1.65; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: 100%; max-width: 44rem; }
+
+  /* 4 + gear + 4: the gear is the zero */
+  .code { display: flex; align-items: center; gap: 0.04em; font-family: var(--display); font-weight: 800; font-size: clamp(6rem, 24vw, 12rem); line-height: 1; letter-spacing: -0.04em; margin: 0 0 1rem; }
+  .gear { width: 0.8em; height: 0.8em; color: var(--accent); animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 5vw, 2.6rem); letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 1rem; }
+  p { color: var(--muted); margin: 0 0 2rem; max-width: 34rem; }
+
+  .btn { display: inline-block; font-family: var(--display); font-weight: 700; text-decoration: none; padding: 0.8rem 1.5rem; border-radius: 6px; background: var(--accent); color: var(--on-accent); margin: 0 0.5rem 0.5rem 0; transition: transform .15s, filter .15s; }
+  .btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+  .btn.ghost:hover { border-color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) { .gear { animation: none; } .btn { transition: none; } }
+</style>
+</head>
+
+<body>
+  <main class="wrap">
+    <div class="code" aria-hidden="true">
+      <span>4</span>
+      <svg class="gear" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="12" stroke-dasharray="12 9.99"/>
+        <circle cx="50" cy="50" r="36" fill="currentColor"/>
+        <circle cx="50" cy="50" r="14" fill="var(--bg)"/>
+      </svg>
+      <span>4</span>
+    </div>
+
+    <h1>This page doesn't exist.</h1>
+    <p>The link may be broken, or the page may have moved. Head back to the portfolio and pick up from there.</p>
+
+    <!-- If this site lives in a subfolder (like yourname.github.io/portfolio/), change "/" to "/portfolio/" -->
+    <a class="btn" href="/">Back to home</a>
+    <a class="btn ghost" href="/#projects">See my projects</a>
+  </main>
+</body>
+</html>
