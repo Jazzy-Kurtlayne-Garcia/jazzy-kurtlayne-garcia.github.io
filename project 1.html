@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <title>SketchUp 3D House Model | Jazzy Kurtlayne W. Garcia</title>
+  <meta name="description" content="A SketchUp 3D model of a residential house, built from a client's floor plan. Project by Jazzy Kurtlayne W. Garcia.">
+
+  <!-- Shared portfolio logo and favicon -->
+  <link rel="icon" type="image/png" sizes="192x192" href="visual/main/logo.png">
+  <link rel="apple-touch-icon" href="visual/main/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Apply the saved or system theme before the page is painted. -->
+  <script>
+    document.documentElement.classList.add("js");
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (error) { /* Storage may be unavailable. */ }
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --display: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+      --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --bg: #f4f6fa;
+      --ink: #17243b;
+      --muted: #59677e;
+      --accent: #3158c9;
+      --on-accent: #ffffff;
+      --line: #d7deea;
+      --surface: #ffffff;
+      --nav-h: 76px;
+      --content-width: 1180px;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101827;
+      --ink: #edf2fb;
+      --muted: #a9b5c9;
+      --accent: #91aaff;
+      --on-accent: #101827;
+      --line: #2b3850;
+      --surface: #172338;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 1rem); }
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1.125rem;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+      transition: background-color .2s, color .2s;
+    }
+    img { max-width: 100%; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+    h1, h2, h3 { margin: 0; font-family: var(--display); line-height: 1.12; }
+    p { margin: 0 0 1rem; }
+    .container { width: min(100% - 2.5rem, var(--content-width)); margin-inline: auto; }
+
+    .nav {
+      position: fixed;
+      z-index: 100;
+      inset: 0 0 auto;
+      min-height: var(--nav-h);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-inner { min-height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: .75rem; min-width: 0; color: var(--ink); text-decoration: none; }
+        .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 1.05rem/1.2 var(--display); letter-spacing: -.02em; }
+    .nav-actions { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; flex: 0 0 auto; }
+    .back-link { color: var(--muted); font: 700 .95rem/1.3 var(--display); text-decoration: none; }
+    .back-link:hover { color: var(--ink); }
+    .theme-toggle {
+      display: grid; place-items: center; width: 2.65rem; height: 2.65rem;
+      border: 1px solid var(--line); border-radius: 50%; background: var(--surface);
+      color: var(--ink); font-size: 1.15rem; cursor: pointer;
+      transition: border-color .2s, transform .2s;
+    }
+    .theme-toggle:hover { border-color: var(--accent); transform: rotate(12deg); }
+
+    main { padding: calc(var(--nav-h) + 3.25rem) 0 5rem; }
+    .eyebrow { margin-bottom: .75rem; color: var(--accent); font: 800 .9rem/1.3 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    h1 { max-width: 950px; margin-bottom: 1.5rem; font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 800; letter-spacing: -.055em; }
+    h2 { margin-bottom: 1.5rem; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -.035em; }
+    h3 { font-size: clamp(1.2rem, 2.5vw, 1.55rem); }
+    .intro { max-width: 850px; width: 100%; margin-bottom: 1.1rem; font-size: clamp(1.05rem, 1.8vw, 1.2rem); line-height: 1.8; }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr)); gap: 1rem; max-width: 900px; margin-top: 2rem; }
+    .fact { min-width: 0; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .fact b { display: block; margin-bottom: .2rem; color: var(--muted); font: 600 .8rem/1.4 var(--display); }
+    .fact span { font: 700 1rem/1.4 var(--display); }
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+    .tags li { padding: .25rem .75rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: 600 .82rem/1.5 var(--display); }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .7rem 1.25rem; border: 1px solid transparent; border-radius: 7px; background: var(--accent); color: var(--on-accent); font: 700 .95rem/1.35 var(--display); text-align: center; text-decoration: none; transition: transform .15s, filter .15s; }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .btn.ghost { border-color: var(--line); background: transparent; color: var(--ink); }
+    .btn.ghost:hover { border-color: var(--accent); }
+
+    section { margin-top: 5rem; }
+    .gallery-heading { margin: 1.75rem 0 1rem; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.35rem; }
+    .shot { min-width: 0; margin: 0; }
+    .shot[hidden] { display: none; }
+    .shot-btn { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: zoom-in; transition: transform .2s, border-color .2s; }
+    .shot-btn:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--accent); }
+    .shot-btn:disabled { cursor: default; }
+    .shot-btn img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+    .shot figcaption { margin-top: .55rem; color: var(--muted); font-size: .92rem; }
+    .card { max-width: 900px; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .card p { margin: 0; color: var(--muted); }
+    footer { padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+    .lightbox { position: fixed; z-index: 200; inset: 0; background: rgba(8, 11, 22, .94); }
+    .lightbox[hidden] { display: none; }
+    .lb-stage { position: absolute; inset: 0; display: grid; overflow: auto; padding: 4rem 1rem 5rem; }
+    .lb-stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 9rem); margin: auto; border-radius: 8px; object-fit: contain; cursor: zoom-in; }
+    .lb-stage.zoom img { width: min(100%, 1100px); max-height: none; cursor: zoom-out; }
+    .lightbox-caption { position: absolute; inset: auto 0 0; margin: 0; padding: .9rem 4rem; background: linear-gradient(transparent, rgba(8, 11, 22, .9)); color: #fff; text-align: center; pointer-events: none; }
+    .lb-btn { position: absolute; z-index: 5; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+    .lb-btn:hover { border-color: #fff; background: rgba(255,255,255,.2); }
+    .lb-close { top: .9rem; right: .9rem; }
+    .lb-prev { top: 50%; left: .9rem; transform: translateY(-50%); }
+    .lb-next { top: 50%; right: .9rem; transform: translateY(-50%); }
+
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--d, 0s); }
+    .js .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 760px) {
+      :root { --nav-h: 68px; }
+      .container { width: min(100% - 2rem, var(--content-width)); }
+      .brand-name { max-width: 42vw; font-size: .9rem; }
+      .nav-actions { gap: .65rem; }
+      .back-link { font-size: .82rem; }
+      .theme-toggle { width: 2.4rem; height: 2.4rem; }
+      main { padding-top: calc(var(--nav-h) + 2.5rem); }
+      section { margin-top: 4rem; }
+      .gallery { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1rem; }
+    }
+    @media (max-width: 430px) {
+      .brand-name { max-width: 35vw; white-space: normal; font-size: .78rem; }
+      .nav-actions { gap: .5rem; }
+      .back-link { max-width: 6.5rem; font-size: .76rem; }
+      .actions { align-items: stretch; flex-direction: column; }
+      .actions .btn { width: 100%; }
+      .lightbox-caption { padding-inline: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Jazzy Kurtlayne W. Garcia, home">
+        <span class="brand-name">Jazzy Kurtlayne W. Garcia</span>
+      </a>
+      <div class="nav-actions">
+        <a class="back-link" href="index.html#projects">&larr; All projects</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <p class="eyebrow reveal">Project One</p>
+      <h1 class="reveal" style="--d:.1s">3D House Model</h1>
+
+      <p class="intro reveal" style="--d:.2s">Completed at age 13 during Grade 7 as an Art, Design, and Technology (AdTech) project, this was a client-based house design activity completed in a pair. We selected our mathematics teacher as the client and conducted an interview to understand their preferences, needs, and requirements for the proposed house design.</p>
+      <p class="intro reveal" style="--d:.3s">My primary responsibility was creating the 3D model of the house using SketchUp, translating the provided floor plan into a three-dimensional layout. I handled most of the 3D modeling work, visualizing the house's spatial arrangement, overall structure, and design details while incorporating the client's preferences and requirements into the final 3D model.</p>
+
+      <div class="facts reveal" style="--d:.4s">
+        <div class="fact"><b>Project Type</b><span>Academic / School project</span></div>
+        <div class="fact"><b>Year Level</b><span>Grade 7 (Age 13)</span></div>
+        <div class="fact"><b>Team</b><span>2 Members</span></div>
+        <div class="fact"><b>My role</b><span>Lead 3D Modeler</span></div>
+        <div class="fact"><b>Software</b><span>SketchUp</span></div>
+      </div>
+
+      <ul class="tags reveal" style="--d:.35s" aria-label="Project skills and topics">
+        <li>SketchUp</li><li>3D modeling</li><li>Floor Plan Visualization</li><li>Design Planning</li><li>Client Communication</li><li>Teamwork</li>
+      </ul>
+
+      <div class="actions reveal" style="--d:.4s">
+        <a class="btn" href="https://app.sketchup.com/share/tc/asia/x4JOWxyACAM?stoken=ARdXlrsm2Tk8MuiSXglB-TKJYTBNNxKQ6xuCDjk4N5RXfMQQhQGVtqgvemuX6gn_&amp;source=web" target="_blank" rel="noopener noreferrer">Open the 3D model in SketchUp &#8599;</a>
+        <a class="btn ghost" href="index.html#projects">Back to portfolio</a>
+      </div>
+
+      <section id="pictures" aria-labelledby="pictures-title">
+        <h2 id="pictures-title" class="reveal">Pictures</h2>
+        <h3 class="gallery-heading reveal">SketchUp – 3D Model</h3>
+        <div class="gallery">
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge isometric view"><img src="visual/project one/sketch up iso.png" alt="SketchUp isometric view" loading="lazy"></button><figcaption>Isometric View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge front view"><img src="visual/project one/sketch up front.png" alt="SketchUp front view" loading="lazy"></button><figcaption>Front View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge left view"><img src="visual/project one/sketch up left.png" alt="SketchUp left view" loading="lazy"></button><figcaption>Left View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge back view"><img src="visual/project one/sketch up back.png" alt="SketchUp back view" loading="lazy"></button><figcaption>Back View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge top view with roof"><img src="visual/project one/sketch up top with roof.png" alt="SketchUp top view with roof" loading="lazy"></button><figcaption>Top View with Roof</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge top view"><img src="visual/project one/sketch up top.png" alt="SketchUp top view" loading="lazy"></button><figcaption>Top View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge bottom view"><img src="visual/project one/sketch up bottom.png" alt="SketchUp bottom view" loading="lazy"></button><figcaption>Bottom View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge floor plan"><img src="visual/project one/sketch up floor plan.png" alt="SketchUp floor plan" loading="lazy"></button><figcaption>Floor Plan</figcaption></figure>
+        </div>
+
+        <h3 class="gallery-heading reveal" style="margin-top:3rem">Physical House Model</h3>
+        <div class="gallery">
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge physical model top view with roof"><img src="visual/project one/top with roof.png" alt="Physical house model top view with roof" loading="lazy"></button><figcaption>Top View with Roof</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge physical model top view"><img src="visual/project one/top.png" alt="Physical house model top view" loading="lazy"></button><figcaption>Top View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge physical model top front view"><img src="visual/project one/top front.png" alt="Physical house model top front view" loading="lazy"></button><figcaption>Top Front View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge physical model top right view"><img src="visual/project one/top right.png" alt="Physical house model top right view" loading="lazy"></button><figcaption>Top Right View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge physical model top left view"><img src="visual/project one/top left.png" alt="Physical house model top left view" loading="lazy"></button><figcaption>Top Left View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge physical model top back view"><img src="visual/project one/top back.png" alt="Physical house model top back view" loading="lazy"></button><figcaption>Top Back View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge physical model back view"><img src="visual/project one/back.png" alt="Physical house model back view" loading="lazy"></button><figcaption>Back View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge physical model right view"><img src="visual/project one/right.png" alt="Physical house model right view" loading="lazy"></button><figcaption>Right View</figcaption></figure>
+          <figure class="shot reveal"><button type="button" class="shot-btn" aria-label="Enlarge physical model left view"><img src="visual/project one/left.png" alt="Physical house model left view" loading="lazy"></button><figcaption>Left View</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="learned" aria-labelledby="learned-title">
+        <h2 id="learned-title" class="reveal">What I learned</h2>
+        <div class="card reveal"><p>This project taught me the fundamentals of 3D modeling using SketchUp and how to interpret architectural floor plans to visualize a house in three dimensions. I learned the importance of spatial planning, understanding client requirements, and paying attention to design details. Working with a partner also helped me improve my teamwork, communication, and problem-solving skills while translating the client's ideas into a 3D design.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="container">&copy; <span id="year">2026</span> Jazzy Kurtlayne W. Garcia</div></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Picture viewer" aria-hidden="true" hidden>
+    <div class="lb-stage" id="lbStage"><img id="lbImg" src="" alt="" title="Click to zoom in or out"></div>
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close picture viewer">&times;</button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous picture">&lsaquo;</button>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next picture">&rsaquo;</button>
+    <p class="lightbox-caption" id="lbCap"></p>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const year = document.getElementById("year");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lbImg");
+      const lightboxCaption = document.getElementById("lbCap");
+      const stage = document.getElementById("lbStage");
+      const closeButton = document.getElementById("lbClose");
+      const previousButton = document.getElementById("lbPrev");
+      const nextButton = document.getElementById("lbNext");
+      let currentIndex = 0;
+      let opener = null;
+      let previousBodyOverflow = "";
+
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      function updateThemeButton(theme) {
+        if (!themeToggle) return;
+        const isDark = theme === "dark";
+        const action = isDark ? "Switch to light mode" : "Switch to dark mode";
+        themeToggle.textContent = isDark ? "\u2600\uFE0E" : "\u263E";
+        themeToggle.setAttribute("aria-label", action);
+        themeToggle.setAttribute("title", action);
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+      }
+
+      updateThemeButton(root.dataset.theme || "light");
+      themeToggle?.addEventListener("click", () => {
+        const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = nextTheme;
+        updateThemeButton(nextTheme);
+        try { localStorage.setItem("theme", nextTheme); } catch (error) { /* Keep the current-page theme if storage is unavailable. */ }
+      });
+
+      function getPictures() {
+        return Array.from(document.querySelectorAll(".shot-btn:not(:disabled)"));
+      }
+
+      function displayPicture(index) {
+        const pictures = getPictures();
+        if (!pictures.length) return;
+        currentIndex = (index + pictures.length) % pictures.length;
+        const button = pictures[currentIndex];
+        const image = button.querySelector("img");
+        const caption = button.closest("figure")?.querySelector("figcaption");
+        if (!image || !image.complete || image.naturalWidth === 0) return;
+        lightboxImage.src = image.currentSrc || image.src;
+        lightboxImage.alt = image.alt;
+        lightboxCaption.textContent = caption?.textContent || image.alt;
+        stage.classList.remove("zoom");
+        stage.scrollTo(0, 0);
+      }
+
+      function openLightbox(button) {
+        const index = getPictures().indexOf(button);
+        if (index < 0) return;
+        opener = button;
+        displayPicture(index);
+        lightbox.hidden = false;
+        lightbox.setAttribute("aria-hidden", "false");
+        previousBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        closeButton.focus();
+      }
+
+      function closeLightbox() {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        lightbox.setAttribute("aria-hidden", "true");
+        stage.classList.remove("zoom");
+        lightboxImage.removeAttribute("src");
+        document.body.style.overflow = previousBodyOverflow;
+        opener?.focus();
+      }
+
+      document.querySelectorAll(".shot-btn").forEach((button) => {
+        const image = button.querySelector("img");
+        image?.addEventListener("error", () => {
+          const figure = button.closest("figure");
+          if (figure) figure.hidden = true;
+          button.disabled = true;
+        });
+        button.addEventListener("click", () => openLightbox(button));
+      });
+
+      closeButton.addEventListener("click", closeLightbox);
+      previousButton.addEventListener("click", () => displayPicture(currentIndex - 1));
+      nextButton.addEventListener("click", () => displayPicture(currentIndex + 1));
+      lightboxImage.addEventListener("click", () => {
+        stage.classList.toggle("zoom");
+        if (!stage.classList.contains("zoom")) stage.scrollTo(0, 0);
+      });
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (lightbox.hidden) return;
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowLeft") displayPicture(currentIndex - 1);
+        if (event.key === "ArrowRight") displayPicture(currentIndex + 1);
+        if (event.key === "Tab") {
+          const controls = [closeButton, previousButton, nextButton];
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      });
+
+      const revealElements = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+        revealElements.forEach((element) => revealObserver.observe(element));
+      } else {
+        revealElements.forEach((element) => element.classList.add("visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
